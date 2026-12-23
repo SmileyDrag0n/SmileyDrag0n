@@ -11,7 +11,7 @@
 <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/stats-dark-mobile.svg">
 <source media="(max-width: 640px)" srcset="img/stats-light-mobile.svg">
 <source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg">
-<img src="img/stats-light.svg" width="820" alt="Past-year contributions, current streak, stars earned and RSSddit downloads">
+<img src="img/stats-light.svg" width="820" alt="All-time contributions, years on GitHub, stars earned and RSSddit downloads">
 </picture>
 
 ### Projects
