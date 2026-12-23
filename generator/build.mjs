@@ -150,12 +150,14 @@ function drawDragon(svg, t, x, y, step) {
   svg.add(`<g class="lid">${lids.join('')}</g>`);
 }
 
-function drawSkyline(svg, t, weeks, x, bottom, width, rows) {
-  const peak = Math.max(1, ...weeks);
-  const step = width / (weeks.length - 0.2);
+// Squares stand for a fixed number of contributions, so quiet periods stay low.
+function drawSkyline(svg, t, counts, x, bottom, width, maxHeight) {
+  const step = Math.min(15, width / (counts.length - 0.2));
   const size = step * 0.8;
-  weeks.forEach((count, i) => {
-    const height = Math.ceil((count / peak) * rows);
+  const rows = Math.floor(maxHeight / step);
+  const perSquare = Math.max(1, Math.ceil(Math.max(...counts) / rows));
+  counts.forEach((count, i) => {
+    const height = Math.ceil(count / perSquare);
     for (let k = 0; k < Math.max(1, height); k++) {
       const level = height ? Math.min(3, 1 + Math.floor((height - k) / 2.5)) : 0;
       svg.add(`<rect x="${r(x + i * step)}" y="${r(bottom - size - k * step)}" width="${r(size)}" height="${r(size)}" rx="${r(step * 0.18)}" fill="${t.cells[level]}"/>`);
@@ -165,7 +167,15 @@ function drawSkyline(svg, t, weeks, x, bottom, width, rows) {
 
 // ---------- images ----------
 
-const busiest = (weeks) => `Busiest week: ${num(Math.max(0, ...weeks))}`;
+const caption = (s, period, counts) => `Contributions per ${period} since ${s.since.slice(0, 4)}. Busiest ${period}: ${num(Math.max(...counts))}`;
+
+// Phones get quarters, because a column per month would be too thin.
+function quarters(s) {
+  const offset = (Number(s.since.slice(5, 7)) - 1) % 3;
+  const sums = [];
+  s.months.forEach((count, i) => { const q = Math.floor((i + offset) / 3); sums[q] = (sums[q] ?? 0) + count; });
+  return sums;
+}
 
 function hero(t, s) {
   const svg = new Svg(820, 300, `${NAME}. ${TAGLINE}`);
@@ -173,8 +183,8 @@ function hero(t, s) {
   svg.text(NAME, 36, 78, { size: 44, weight: 700, fill: t.text, spacing: -1 });
   svg.text(TAGLINE, 36, 110, { size: 19, fill: t.muted });
   drawDragon(svg, t, 611, 24, 9.7);
-  drawSkyline(svg, t, s.weeks, 36, 254, 748, 6);
-  svg.text(`Contributions per week, last 12 months. ${busiest(s.weeks)}`, 36, 280, { size: 13.5, fill: t.muted });
+  drawSkyline(svg, t, s.months, 36, 254, 748, 82);
+  svg.text(caption(s, 'month', s.months), 36, 280, { size: 13.5, fill: t.muted });
   return svg;
 }
 
@@ -184,14 +194,14 @@ function heroMobile(t, s) {
   drawDragon(svg, t, 24, 26, 7.4);
   svg.text(NAME, 24, 176, { size: 36, weight: 700, fill: t.text, spacing: -0.8 });
   svg.text(TAGLINE, 24, 204, { size: 16.5, fill: t.muted });
-  drawSkyline(svg, t, s.weeks.slice(-26), 24, 322, 352, 6);
-  svg.text(`Contributions per week, last 6 months. ${busiest(s.weeks.slice(-26))}`, 24, 350, { size: 12.5, fill: t.muted });
+  drawSkyline(svg, t, quarters(s), 24, 322, 352, 82);
+  svg.text(caption(s, 'quarter', quarters(s)), 24, 350, { size: 12.5, fill: t.muted });
   return svg;
 }
 
 const statItems = (s) => [
-  [num(s.contributions), 'Past-year contributions'],
-  [plural(s.streak, 'day'), 'Current streak'],
+  [num(s.contributions), 'All-time contributions'],
+  [plural(s.years, 'year'), 'On GitHub'],
   [num(s.stars), 'Stars earned'],
   [num(s.rssdditDownloads), 'RSSddit downloads'],
 ];
@@ -290,31 +300,50 @@ async function github(path, body) {
 
 async function fetchStats() {
   if (!process.env.GITHUB_TOKEN) throw new Error('Set GITHUB_TOKEN, or pass --data stats.json');
-  const query = `query($login: String!) { user(login: $login) {
-    contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } } }
+  const variables = { login: LOGIN };
+  const { data: { user } } = await github('graphql', { variables, query: `query($login: String!) { user(login: $login) {
+    createdAt
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { nodes { name stargazerCount } }
-  } }`;
-  const { data: { user } } = await github('graphql', { query, variables: { login: LOGIN } });
+  } }` });
+
+  // GitHub returns at most one year of contributions at a time.
+  const today = new Date();
+  const firstYear = Number(user.createdAt.slice(0, 4));
+  const years = Array.from({ length: today.getUTCFullYear() - firstYear + 1 }, (_, i) => firstYear + i);
+  const parts = years.map((y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") {
+    contributionCalendar { weeks { contributionDays { date contributionCount } } } }`);
+  const history = await github('graphql', { variables, query: `query($login: String!) { user(login: $login) { ${parts.join(' ')} } }` });
+  const perDay = new Map(years.flatMap((y) => history.data.user[`y${y}`].contributionCalendar.weeks)
+    .flatMap((w) => w.contributionDays).map((d) => [d.date, d.contributionCount]));
+
   const releases = await github(`repos/${LOGIN}/RSSddit/releases?per_page=100`);
-  const calendar = user.contributionsCollection.contributionCalendar;
   const repos = user.repositories.nodes;
+  const since = user.createdAt.slice(0, 7);
+  const months = perMonth(perDay, since, today.toISOString().slice(0, 7));
   return {
-    contributions: calendar.totalContributions,
-    streak: currentStreak(calendar.weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount))),
-    weeks: calendar.weeks.map((w) => w.contributionDays.reduce((sum, d) => sum + d.contributionCount, 0)),
+    since,
+    years: fullYears(new Date(user.createdAt), today),
+    months,
+    contributions: months.reduce((sum, count) => sum + count, 0),
     stars: repos.reduce((sum, repo) => sum + repo.stargazerCount, 0),
     rssdditStars: repos.find((repo) => repo.name === 'RSSddit')?.stargazerCount ?? 0,
     rssdditDownloads: releases.flatMap((rel) => rel.assets).reduce((sum, a) => sum + a.download_count, 0),
   };
 }
 
-// A quiet today does not end the streak, because the day is not over yet.
-function currentStreak(days) {
-  let i = days.length - 1;
-  if (days[i] === 0) i--;
-  let streak = 0;
-  while (i >= 0 && days[i] > 0) { streak++; i--; }
-  return streak;
+function perMonth(perDay, first, last) {
+  const index = (month) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1;
+  const months = Array(index(last) - index(first) + 1).fill(0);
+  for (const [date, count] of perDay) {
+    const i = index(date) - index(first);
+    if (i >= 0 && i < months.length) months[i] += count;
+  }
+  return months;
+}
+
+function fullYears(from, to) {
+  const beforeAnniversary = to.toISOString().slice(5, 10) < from.toISOString().slice(5, 10);
+  return to.getUTCFullYear() - from.getUTCFullYear() - (beforeAnniversary ? 1 : 0);
 }
 
 // ---------- main ----------
