@@ -29,7 +29,7 @@ const PROJECTS = [
 const TOOLBOX = [
   ['Languages', [['python', 'Python'], ['cplusplus', 'C++'], ['gnubash', 'Bash'], ['powershell', 'PowerShell'], ['lua', 'Lua'], ['sql', 'SQL'], ['yaml', 'YAML'], ['html5', 'HTML'], ['css', 'CSS']]],
   ['Infrastructure', [['proxmox', 'Proxmox'], ['docker', 'Docker'], ['portainer', 'Portainer'], ['linux', 'Linux'], ['debian', 'Debian'], ['git', 'Git'], ['gitea', 'Gitea'], ['grafana', 'Grafana'], ['uptimekuma', 'Uptime Kuma'], ['homeassistant', 'Home Assistant']]],
-  ['Network', [['caddy', 'Caddy'], ['nginx', 'Nginx'], ['tailscale', 'Tailscale'], ['ubiquiti', 'UniFi']]],
+  ['Network', [['caddy', 'Caddy'], ['nginx', 'Nginx'], ['tailscale', 'Tailscale'], ['ubiquiti', 'UniFi'], ['mikrotik', 'MikroTik']]],
   ['Data', [['openzfs', 'ZFS'], ['truenas', 'TrueNAS'], ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'], ['mariadb', 'MariaDB'], ['mongodb', 'MongoDB']]],
   ['Making', [['espressif', 'ESP32'], ['arduino', 'Arduino'], ['blender', 'Blender'], ['flask', 'Flask']]],
 ];
