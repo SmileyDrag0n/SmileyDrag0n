@@ -1,21 +1,37 @@
-<h1 align="center">Hi 👋, I'm SmileyDragon</h1>
-<h3 align="center">Code, coffee and all things in between</h3>
+<!-- The images are drawn by generator/build.mjs and refreshed daily. Edit the text there. -->
 
-- 🔭 I’m currently working on [RSSddit, C4Bot and LAN PBX](https://github.com/SmileyDrag0n/RSSddit)
+<picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/hero-dark-mobile.svg">
+<source media="(max-width: 640px)" srcset="img/hero-light-mobile.svg">
+<source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.svg">
+<img src="img/hero-light.svg" width="820" alt="SmileyDragon. Code, coffee and all things in between">
+</picture>
 
-- 🌱 I’m currently learning **Blender and Flask**
+<picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/stats-dark-mobile.svg">
+<source media="(max-width: 640px)" srcset="img/stats-light-mobile.svg">
+<source media="(prefers-color-scheme: dark)" srcset="img/stats-dark.svg">
+<img src="img/stats-light.svg" width="820" alt="Past-year contributions, current streak, stars earned and RSSddit downloads">
+</picture>
 
-- ⚡ Fun fact **this fact is fun**
+### Projects
 
-<!-- <h3 align="left">Connect with me:</h3>
-<<p align="left">
-</p> -->
+<p><a href="https://github.com/SmileyDrag0n/RSSddit"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/rssddit-dark-mobile.svg"><source media="(max-width: 640px)" srcset="img/rssddit-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="img/rssddit-dark.svg"><img src="img/rssddit-light.svg" width="410" alt="RSSddit: Rainmeter skin with a Reddit feed, karma meter and Twitch live panel"></picture></a><a href="https://github.com/SmileyDrag0n/kept"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/kept-dark-mobile.svg"><source media="(max-width: 640px)" srcset="img/kept-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="img/kept-dark.svg"><img src="img/kept-light.svg" width="410" alt="Kept: translating an open-source, self-hosted home inventory"></picture></a><a href="#projects"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/homelab-dark-mobile.svg"><source media="(max-width: 640px)" srcset="img/homelab-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="img/homelab-dark.svg"><img src="img/homelab-light.svg" width="410" alt="Homelab: self-hosted services behind Nginx, with Grafana keeping watch"></picture></a><a href="#projects"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/pbx-dark-mobile.svg"><source media="(max-width: 640px)" srcset="img/pbx-light-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="img/pbx-dark.svg"><img src="img/pbx-light.svg" width="410" alt="LAN PBX: a private phone system that lives on the local network"></picture></a></p>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://www.arduino.cc/" target="_blank" rel="noreferrer"> <img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="arduino" width="40" height="40"/> </a> <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="bash" width="40" height="40"/> </a> <a href="https://www.blender.org/" target="_blank" rel="noreferrer"> <img src="https://download.blender.org/branding/community/blender_community_badge_white.svg" alt="blender" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://www.docker.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="docker" width="40" height="40"/> </a> <a href="https://flask.palletsprojects.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/pocoo_flask/pocoo_flask-icon.svg" alt="flask" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://grafana.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/grafana/grafana-icon.svg" alt="grafana" width="40" height="40"/> </a> <a href="https://heroku.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/heroku/heroku-icon.svg" alt="heroku" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://ifttt.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/ifttt/ifttt-ar21.svg" alt="ifttt" width="40" height="40"/> </a> <a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a> <a href="https://mariadb.org/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/mariadb/mariadb-icon.svg" alt="mariadb" width="40" height="40"/> </a> <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://www.nginx.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nginx/nginx-original.svg" alt="nginx" width="40" height="40"/> </a> <a href="https://www.postgresql.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/> </a> <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a> </p>
+### Toolbox
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=smileydrag0n&show_icons=true&theme=dark&locale=en" alt="smileydrag0n" /></p>
+<picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/toolbox-dark-mobile.svg">
+<source media="(max-width: 640px)" srcset="img/toolbox-light-mobile.svg">
+<source media="(prefers-color-scheme: dark)" srcset="img/toolbox-dark.svg">
+<img src="img/toolbox-light.svg" width="820" alt="Languages: Python, C++, Bash, HTML, CSS. Infrastructure: Linux, Docker, Nginx, Grafana, Git. Data: PostgreSQL, MySQL, MariaDB, MongoDB. Making: Arduino, Blender, Flask.">
+</picture>
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=smileydrag0n&theme=dark" alt="smileydrag0n" /></p>
+### Right now
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=smileydrag0n&show_icons=true&theme=dark&locale=en&layout=compact" alt="smileydrag0n" /></p>
+<picture>
+<source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="img/now-dark-mobile.svg">
+<source media="(max-width: 640px)" srcset="img/now-light-mobile.svg">
+<source media="(prefers-color-scheme: dark)" srcset="img/now-dark.svg">
+<img src="img/now-light.svg" width="820" alt="Working on Kept, translating the app. Learning Blender and Flask. Fun fact: this fact is fun.">
+</picture>
