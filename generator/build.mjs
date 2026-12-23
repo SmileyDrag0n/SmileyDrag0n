@@ -54,6 +54,12 @@ const THEMES = {
   },
 };
 
+// A theme whose colors are CSS variables, and the values to fill them with.
+const asVariables = (theme, path = '-') => Object.fromEntries(Object.entries(theme).map(([key, value]) =>
+  [key, typeof value === 'string' ? `var(-${path}${key})` : asVariables(value, `${path}${key}-`)]));
+const variables = (theme, path = '-') => Object.entries(theme).map(([key, value]) =>
+  (typeof value === 'string' ? `-${path}${key}:${value}` : variables(value, `${path}${key}-`))).join(';');
+
 // Left half of the dragon; the right half is mirrored.
 // H horns, G skin, F fins, L snout, N nostrils, K mouth, W and E eyes.
 const DRAGON = [
@@ -352,16 +358,25 @@ const s = arg('--data') ? JSON.parse(readFileSync(arg('--data'), 'utf8')) : awai
 const out = arg('--out') ?? new URL('../img', import.meta.url).pathname;
 mkdirSync(out, { recursive: true });
 
-for (const [theme, t] of Object.entries(THEMES)) {
-  for (const mobile of [false, true]) {
-    const images = {
-      hero: mobile ? heroMobile(t, s) : hero(t, s),
-      stats: stats(t, s, mobile),
-      toolbox: toolbox(t, s, mobile),
-      now: now(t, s, mobile),
-      ...Object.fromEntries(PROJECTS.map((p, i) => [p.id, project(t, s, p, i, mobile)])),
-    };
-    for (const [name, svg] of Object.entries(images)) writeFileSync(`${out}/${name}-${theme}${mobile ? '-mobile' : ''}.svg`, String(svg));
-  }
+const draw = (t, mobile) => ({
+  hero: mobile ? heroMobile(t, s) : hero(t, s),
+  stats: stats(t, s, mobile),
+  toolbox: toolbox(t, s, mobile),
+  now: now(t, s, mobile),
+  ...Object.fromEntries(PROJECTS.map((p, i) => [p.id, project(t, s, p, i, mobile)])),
+});
+const save = (images, suffix) => {
+  for (const [name, svg] of Object.entries(images)) writeFileSync(`${out}/${name}-${suffix}.svg`, String(svg));
+};
+
+for (const [theme, t] of Object.entries(THEMES)) save(draw(t, false), theme);
+
+// Phone images carry both themes and switch by themselves. GitHub rewrites any
+// <source> rule that mentions prefers-color-scheme when a visitor has picked a
+// theme, so a rule in readme.md must never combine the theme with a screen width.
+const phone = draw(asVariables(THEMES.light), true);
+for (const svg of Object.values(phone)) {
+  svg.css += `:root{${variables(THEMES.light)}}@media (prefers-color-scheme:dark){:root{${variables(THEMES.dark)}}}`;
 }
+save(phone, 'phone');
 console.log('Drawn with', JSON.stringify(s));
