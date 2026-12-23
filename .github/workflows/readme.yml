@@ -1,0 +1,33 @@
+name: Refresh readme images
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'generator/**'
+      - '.github/workflows/readme.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-${{ github.ref }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node generator/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit changed images
+        run: |
+          git add img
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh readme images'
+          git push
