@@ -167,9 +167,8 @@ function drawSkyline(svg, t, counts, x, bottom, width, maxHeight) {
 
 // ---------- images ----------
 
-const caption = (s, period, counts) => `Contributions per ${period} since ${s.since.slice(0, 4)}. Busiest ${period}: ${num(Math.max(...counts))}`;
+const caption = (s) => `Contributions per quarter since ${s.since.slice(0, 4)}. Busiest quarter: ${num(Math.max(...quarters(s)))}`;
 
-// Phones get quarters, because a column per month would be too thin.
 function quarters(s) {
   const offset = (Number(s.since.slice(5, 7)) - 1) % 3;
   const sums = [];
@@ -182,9 +181,9 @@ function hero(t, s) {
   svg.box(0, 0, 820, 300, 18, t.card, t.border);
   svg.text(NAME, 36, 78, { size: 44, weight: 700, fill: t.text, spacing: -1 });
   svg.text(TAGLINE, 36, 110, { size: 19, fill: t.muted });
-  drawDragon(svg, t, 611, 24, 9.7);
-  drawSkyline(svg, t, s.months, 36, 254, 748, 82);
-  svg.text(caption(s, 'month', s.months), 36, 280, { size: 13.5, fill: t.muted });
+  drawDragon(svg, t, 549, 58, 13.2);
+  drawSkyline(svg, t, quarters(s), 36, 250, 470, 92);
+  svg.text(caption(s), 36, 280, { size: 13.5, fill: t.muted });
   return svg;
 }
 
@@ -195,7 +194,7 @@ function heroMobile(t, s) {
   svg.text(NAME, 24, 176, { size: 36, weight: 700, fill: t.text, spacing: -0.8 });
   svg.text(TAGLINE, 24, 204, { size: 16.5, fill: t.muted });
   drawSkyline(svg, t, quarters(s), 24, 322, 352, 82);
-  svg.text(caption(s, 'quarter', quarters(s)), 24, 350, { size: 12.5, fill: t.muted });
+  svg.text(caption(s), 24, 350, { size: 12.5, fill: t.muted });
   return svg;
 }
 
