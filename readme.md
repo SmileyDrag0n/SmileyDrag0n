@@ -14,14 +14,14 @@
 
 ### Projects
 
-<p><a href="https://github.com/SmileyDrag0n/RSSddit"><picture><source media="(max-width: 640px)" srcset="img/rssddit-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/rssddit-dark.svg"><img src="img/rssddit-light.svg" width="410" alt="RSSddit: Rainmeter skin with a Reddit feed, karma meter and Twitch live panel"></picture></a><a href="https://github.com/SmileyDrag0n/kept"><picture><source media="(max-width: 640px)" srcset="img/kept-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/kept-dark.svg"><img src="img/kept-light.svg" width="410" alt="Kept: translating an open-source, self-hosted home inventory"></picture></a><a href="#projects"><picture><source media="(max-width: 640px)" srcset="img/homelab-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/homelab-dark.svg"><img src="img/homelab-light.svg" width="410" alt="Homelab: self-hosted services behind Nginx, with Grafana keeping watch"></picture></a><a href="#projects"><picture><source media="(max-width: 640px)" srcset="img/pbx-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/pbx-dark.svg"><img src="img/pbx-light.svg" width="410" alt="LAN PBX: a private phone system that lives on the local network"></picture></a></p>
+<p><a href="https://github.com/SmileyDrag0n/RSSddit"><picture><source media="(max-width: 640px)" srcset="img/rssddit-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/rssddit-dark.svg"><img src="img/rssddit-light.svg" width="410" alt="RSSddit: Rainmeter skin with a Reddit feed, karma meter and Twitch live panel"></picture></a><a href="https://github.com/SmileyDrag0n/kept"><picture><source media="(max-width: 640px)" srcset="img/kept-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/kept-dark.svg"><img src="img/kept-light.svg" width="410" alt="Kept: translating an open-source, self-hosted home inventory"></picture></a><a href="#projects"><picture><source media="(max-width: 640px)" srcset="img/homelab-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/homelab-dark.svg"><img src="img/homelab-light.svg" width="410" alt="Homelab: three-node Proxmox cluster with Docker, Caddy and nightly backups"></picture></a><a href="#projects"><picture><source media="(max-width: 640px)" srcset="img/pbx-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="img/pbx-dark.svg"><img src="img/pbx-light.svg" width="410" alt="LAN PBX: a private phone system that lives on the local network"></picture></a></p>
 
 ### Toolbox
 
 <picture>
 <source media="(max-width: 640px)" srcset="img/toolbox-phone.svg">
 <source media="(prefers-color-scheme: dark)" srcset="img/toolbox-dark.svg">
-<img src="img/toolbox-light.svg" width="820" alt="Languages: Python, C++, Bash, HTML, CSS. Infrastructure: Linux, Docker, Nginx, Grafana, Git. Data: PostgreSQL, MySQL, MariaDB, MongoDB. Making: Arduino, Blender, Flask.">
+<img src="img/toolbox-light.svg" width="820" alt="Languages: Python, C++, Bash, PowerShell, Lua, SQL, YAML, HTML, CSS. Infrastructure: Proxmox, Docker, Portainer, Linux, Debian, Git, Gitea, Grafana, Uptime Kuma, Home Assistant. Network: Caddy, Nginx, Tailscale, UniFi. Data: ZFS, TrueNAS, PostgreSQL, MySQL, MariaDB, MongoDB. Making: ESP32, Arduino, Blender, Flask.">
 </picture>
 
 ### Right now

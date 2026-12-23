@@ -19,18 +19,19 @@ const PROJECTS = [
     lines: ['Translating an open-source, self-hosted', 'home inventory.'],
     meta: () => ['Translation', 'In progress'] },
   { id: 'homelab', title: 'Homelab', icon: 'server', tint: 'blue',
-    lines: ['Self-hosted services behind Nginx, with', 'Grafana keeping watch.'],
-    meta: () => ['Linux', 'Docker'] },
+    lines: ['Three-node Proxmox cluster with Docker,', 'Caddy and nightly backups.'],
+    meta: () => ['Proxmox', 'Docker'] },
   { id: 'pbx', title: 'LAN PBX', icon: 'phone', tint: 'purple',
     lines: ['A private phone system that lives on', 'the local network.'],
-    meta: () => ['Self-hosted', 'In progress'] },
+    meta: () => ['FreePBX', 'Planned'] },
 ];
 
 const TOOLBOX = [
-  ['Languages', [['python', 'Python'], ['cplusplus', 'C++'], ['gnubash', 'Bash'], ['html5', 'HTML'], ['css', 'CSS']]],
-  ['Infrastructure', [['linux', 'Linux'], ['docker', 'Docker'], ['nginx', 'Nginx'], ['grafana', 'Grafana'], ['git', 'Git']]],
-  ['Data', [['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'], ['mariadb', 'MariaDB'], ['mongodb', 'MongoDB']]],
-  ['Making', [['arduino', 'Arduino'], ['blender', 'Blender'], ['flask', 'Flask']]],
+  ['Languages', [['python', 'Python'], ['cplusplus', 'C++'], ['gnubash', 'Bash'], ['powershell', 'PowerShell'], ['lua', 'Lua'], ['sql', 'SQL'], ['yaml', 'YAML'], ['html5', 'HTML'], ['css', 'CSS']]],
+  ['Infrastructure', [['proxmox', 'Proxmox'], ['docker', 'Docker'], ['portainer', 'Portainer'], ['linux', 'Linux'], ['debian', 'Debian'], ['git', 'Git'], ['gitea', 'Gitea'], ['grafana', 'Grafana'], ['uptimekuma', 'Uptime Kuma'], ['homeassistant', 'Home Assistant']]],
+  ['Network', [['caddy', 'Caddy'], ['nginx', 'Nginx'], ['tailscale', 'Tailscale'], ['ubiquiti', 'UniFi']]],
+  ['Data', [['openzfs', 'ZFS'], ['truenas', 'TrueNAS'], ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'], ['mariadb', 'MariaDB'], ['mongodb', 'MongoDB']]],
+  ['Making', [['espressif', 'ESP32'], ['arduino', 'Arduino'], ['blender', 'Blender'], ['flask', 'Flask']]],
 ];
 
 const NOW = [
